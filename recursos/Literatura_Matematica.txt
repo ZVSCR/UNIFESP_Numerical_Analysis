@@ -1,0 +1,32 @@
+Gostaria de citar algo sobre o filme, "O Homem que viu o Infinito".
+
+Nessa história a matemática ganha uma profundidade a mais, e se torna,
+algo tão profundo como uma linguage quase espiritual e profundamente humana, tendo
+uma ligação que une mundo de duas pessoas com realidades bem diferentes, o joven
+Ramanuhan e o matemático inglês Hardy na universidade de Cambridge no início do século XX.
+Enquanto o Ramanujan via as equações como verdadeiras revelações ligadas a uma fé e a beleza
+quase divina dos número, o matemático inglês, que é ateu exige demonstrações formais e 
+precisou encontrar uma forma de traduzir toda a genialidade intuitiva para os padrões acadêmicos de sua realidade
+sem precisar apagar a criatividade do amigo.
+
+
+Análise bibliográfica da matemática
+
+O conteúdo numérico deste repositório pode ser relacionado a diferentes tradições da
+literatura matemática:
+
+1. Fundamentos e algoritmos
+   - R. L. Burden e J. D. Faires, Numerical Analysis.
+   - S. C. Chapra e R. P. Canale, Numerical Methods for Engineers.
+   - M. A. G. Ruggiero e V. L. R. Lopes, Cálculo Numérico: Aspectos Teóricos e Computacionais.
+
+2. História, criatividade e demonstração
+   - G. H. Hardy, A Mathematician's Apology.
+   - G. H. Hardy, P. V. Seshu Aiyar e B. M. Wilson, Collected Papers of Srinivasa Ramanujan.
+   - Robert Kanigel, The Man Who Knew Infinity.
+
+Como contexto de aprendizagem, Hardy representa a exigência da demonstração formal,
+enquanto Ramanujan representa a capacidade de intuição e descoberta. O Cálculo Numérico
+se situa entre ambos: constrói métodos, produz aproximações e precisa demonstrar quando
+essas aproximações são confiáveis. Assim, a literatura do curso deve ser usada em conjunto
+com códigos, experimentos de convergência, estimativas de erro e validação dos resultados.

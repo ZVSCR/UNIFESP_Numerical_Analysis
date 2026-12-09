@@ -1,0 +1,161 @@
+1. PYTHON BÁSICO (ESTRUTURAS, CONTROLE E FUNÇÕES)
+
+[Tipos de Dados e Variáveis]
+x = 10                  # Inteiro (int)
+y = 3.14                # Ponto flutuante / decimal (float)
+texto = "Python"        # Cadeia de caracteres (str)
+ativo = True            # Booleano (bool: True ou False)
+type(x)                 # Verifica o tipo da variável
+
+[Manipulação de Strings]
+f"Valor: {y:.2f}"       # Formatação moderna com f-string ("Valor: 3.14")
+texto.lower()           # Converte para minúsculas
+texto.upper()           # Converte para maiúsculas
+texto.strip()           # Remove espaços extras nas extremidades
+texto.split(",")        # Divide a string em uma lista usando um separador
+texto.replace("a", "b") # Substitui ocorrências de um texto por outro
+
+[Listas (Ordenadas e Mutáveis)]
+lst = [10, 20, 30, 40]  # Criação de lista
+lst[0]                  # Primeiro elemento (10)
+lst[-1]                 # Último elemento (40)
+lst[1:3]                # Fatiamento/Slicing: índices 1 e 2 ([20, 30])
+lst.append(50)          # Adiciona item ao final da lista
+lst.pop()               # Remove e retorna o último item
+len(lst)                # Retorna o tamanho da lista
+
+[Dicionários e Tuplas]
+dic = {"nome": "Ana", "idade": 25}  # Chave: Valor (mutável)
+dic["nome"]                         # Acessa o valor pela chave ("Ana")
+dic.get("cidade", "N/A")            # Busca segura com valor padrão
+dic.keys() / dic.values()           # Retorna todas as chaves / valores
+tup = (10, 20)                      # Tupla: ordenada e IMUTÁVEL
+
+[Estruturas Condicionais e Loops]
+if x > 10:
+    print("Maior")
+elif x == 10:
+    print("Igual")
+else:
+    print("Menor")
+
+for item in lst:                    # Loop iterando sobre elementos
+    print(item)
+
+for i in range(5):                  # Loop de 0 a 4
+    print(i)
+
+[List Comprehension e Funções]
+quadrados = [x**2 for x in range(5)]          # [0, 1, 4, 9, 16]
+pares = [x for x in lst if x % 2 == 0]        # Filtragem em uma linha
+
+def somar(a, b=0):                            # Definição de função com padrão
+    return a + b
+
+
+2. NUMPY (COMPUTAÇÃO NUMÉRICA E ARRAYS)
+
+Importação padrão: import numpy as np
+
+[Criação de Arrays]
+arr = np.array([1, 2, 3, 4])        # Array 1D a partir de lista
+mat = np.array([[1, 2], [3, 4]])    # Matriz 2D
+np.zeros((2, 3))                    # Matriz 2x3 preenchida com zeros
+np.ones((3, 3))                     # Matriz 3x3 preenchida com uns
+np.arange(0, 10, 2)                 # Sequência: início, fim, passo ([0,2,4,6,8])
+np.linspace(0, 1, 5)                # 5 valores igualmente espaçados entre 0 e 1
+np.random.rand(3, 2)                # Matriz 3x2 com valores aleatórios [0, 1)
+
+[Inspeção e Formato]
+arr.shape                           # Dimensões do array (linhas, colunas)
+arr.ndim                            # Número de dimensões
+arr.dtype                           # Tipo dos dados (ex: int64, float64)
+arr.reshape(2, 2)                   # Altera o formato sem mudar os dados
+
+[Indexação, Filtros e Operações]
+mat[0, 1]                           # Elemento da linha 0, coluna 1
+mat[:, 1]                           # Todas as linhas da coluna 1
+arr[arr > 2]                        # Filtro booleano (valores maiores que 2)
+arr + 10                            # Operação vetorizada (soma 10 a todos)
+a * b                               # Multiplicação elemento a elemento
+np.dot(a, b) ou a @ b               # Produto matricial
+
+[Estatística Básica]
+np.mean(arr)                        # Média aritmética
+np.median(arr)                      # Mediana
+np.std(arr)                         # Desvio padrão
+np.min(arr) / np.max(arr)           # Valor mínimo / máximo
+np.sum(mat, axis=0)                 # Soma por coluna (axis=1 soma por linha)
+
+
+3. PANDAS (MANIPULAÇÃO E ANÁLISE DE DADOS)
+
+Importação padrão: import pandas as pd
+
+[Leitura e Escrita de Arquivos]
+df = pd.read_csv("dados.csv")               # Lê arquivo CSV para um DataFrame
+df = pd.read_excel("dados.xlsx")            # Lê planilha Excel
+df.to_csv("saida.csv", index=False)         # Salva DataFrame sem o índice
+
+[Inspeção Rápida]
+df.head(5)                          # Exibe as 5 primeiras linhas
+df.tail(5)                          # Exibe as 5 últimas linhas
+df.info()                           # Resumo de colunas, tipos e valores nulos
+df.describe()                       # Estatísticas descritivas (média, quartis, etc.)
+df.shape                            # Tupla com (número_linhas, número_colunas)
+df.columns                          # Lista o nome de todas as colunas
+
+[Seleção e Filtragem]
+df["coluna"]                        # Seleciona uma coluna (retorna Series)
+df[["col1", "col2"]]                # Seleciona múltiplas colunas (DataFrame)
+df.loc[0:5, ["col1", "col2"]]       # Seleção por RÓTULO (nome da linha/coluna)
+df.iloc[0:5, 0:2]                   # Seleção por POSIÇÃO numérica (índices)
+df[df["idade"] > 30]                # Filtra linhas com condição simples
+df[(df["idade"] > 30) & (df["uf"] == "SP")]  # Múltiplas condições (& = E, | = OU)
+
+[Limpeza e Transformação]
+df.isnull().sum()                   # Conta valores ausentes (NaN) por coluna
+df.dropna()                         # Remove linhas que contêm valores nulos
+df.fillna(0)                        # Substitui valores nulos por 0
+df.drop_duplicates()                # Remove linhas duplicadas
+df["nova_col"] = df["a"] + df["b"]  # Cria ou sobrescreve uma coluna
+df.rename(columns={"antigo": "novo"}, inplace=True)  # Renomeia colunas
+df.drop(columns=["col_inutil"])     # Remove uma coluna
+
+[Ordenação e Agrupamento]
+df.sort_values(by="col1", ascending=False)  # Ordena os dados (decrescente)
+df["categoria"].value_counts()              # Contagem de frequência de valores
+df.groupby("categoria")["valor"].mean()     # Agrupa e calcula a média por grupo
+pd.merge(df1, df2, on="id", how="inner")    # Une dois DataFrames (estilo SQL JOIN)
+
+
+4. MATPLOTLIB (VISUALIZAÇÃO DE DADOS)
+
+Importação padrão: import matplotlib.pyplot as plt
+
+[Gráficos Principais]
+plt.plot(x, y, label="Linha", color="blue", linestyle="--")  # Gráfico de linha
+plt.scatter(x, y, color="red", alpha=0.7)                    # Gráfico de dispersão
+plt.bar(categorias, valores, color="green")                  # Barras verticais
+plt.barh(categorias, valores)                                # Barras horizontais
+plt.hist(dados, bins=20, edgecolor="black")                  # Histograma
+
+[Customização e Rótulos]
+plt.figure(figsize=(8, 5))          # Define o tamanho da figura (largura, altura)
+plt.title("Título do Gráfico")      # Adiciona título principal
+plt.xlabel("Eixo X")                # Rótulo do eixo horizontal
+plt.ylabel("Eixo Y")                # Rótulo do eixo vertical
+plt.xlim(0, 100)                    # Define limites mínimo e máximo do eixo X
+plt.ylim(0, 50)                     # Define limites mínimo e máximo do eixo Y
+plt.grid(True, linestyle=":")       # Adiciona grade de fundo
+plt.legend()                        # Exibe a legenda (usa o parâmetro label)
+
+[Subplots e Exibição]
+fig, ax = plt.subplots(1, 2, figsize=(10, 4))  # Cria grade com 1 linha e 2 colunas
+ax[0].plot(x, y)                               # Plota no primeiro gráfico
+ax[0].set_title("Gráfico 1")                   # Título específico no modo OO
+ax[1].bar(categorias, valores)                 # Plota no segundo gráfico
+
+plt.tight_layout()                  # Ajusta automaticamente o espaçamento
+plt.savefig("grafico.png", dpi=300) # Salva o gráfico em alta resolução
+plt.show()                          # Renderiza e exibe o gráfico na tela
